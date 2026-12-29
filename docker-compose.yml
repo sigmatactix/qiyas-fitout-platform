@@ -1,0 +1,42 @@
+services:
+  laya-serve:
+    image: 1panel/laya-server:latest
+    container_name: qiyas-laya-decision-engine
+    restart: unless-stopped
+    environment:
+      - LAYA_HOST=0.0.0.0
+      - LAYA_PORT=8000
+      - LAYA_MODELS=english,multilingual
+      - LAYA_PRELOAD=0
+      - LAYA_DEVICE=cpu
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - laya-model-cache:/root/.cache/receptron-laya
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: qiyas-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: qiyas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-qiyas_local_dev_pw}
+      POSTGRES_DB: qiyas
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qiyas -d qiyas"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  laya-model-cache:
+  postgres-data:

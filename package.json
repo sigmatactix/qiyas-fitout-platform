@@ -1,0 +1,21 @@
+{
+  "name": "qiyas-fitout-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @qiyas/shared build && concurrently -k -n api,web -c teal,blue \"pnpm --filter @qiyas/api dev\" \"pnpm --filter @qiyas/web dev\"",
+    "build": "pnpm --filter @qiyas/shared build && pnpm --filter @qiyas/api build && pnpm --filter @qiyas/web build",
+    "typecheck": "pnpm --filter @qiyas/shared build && pnpm -r typecheck",
+    "test": "pnpm --filter @qiyas/shared build && pnpm --filter @qiyas/shared test && pnpm --filter @qiyas/api test",
+    "db:seed": "pnpm --filter @qiyas/shared build && pnpm --filter @qiyas/api db:seed",
+    "design:check": "npx @enmera/ai-design-check"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,8 @@
+# Default repository owners
+* @sigmatactix
+
+# Workspace package owners
+/packages/shared/ @sigmatactix
+/apps/api/ @sigmatactix
+/apps/web/ @sigmatactix
+/.github/ @sigmatactix
